@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rename the RefArch folder to your site id. The drop-in shows cards, wallets and APMs inside this one method. -->
+<payment-settings xmlns="http://www.demandware.com/xml/impex/paymentsettings/2009-09-15">
+    <payment-method method-id="PAY_COM">
+        <name xml:lang="x-default">Pay.com</name>
+        <description xml:lang="x-default">Cards, wallets and local payment methods with Pay.com</description>
+        <enabled-flag>true</enabled-flag>
+        <processor-id>PAY_COM</processor-id>
+    </payment-method>
+</payment-settings>

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <custom-type type-id="PayComWebhookEvent">
+        <display-name xml:lang="x-default">Pay.com webhook event</display-name>
+        <description xml:lang="x-default">A verified webhook event, by event id: only ids, never the body. Processed once by the job.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>3</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="type">
+                <display-name xml:lang="x-default">Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="environment">
+                <display-name xml:lang="x-default">Environment</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sessionId">
+                <display-name xml:lang="x-default">Session</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="chargeId">
+                <display-name xml:lang="x-default">Charge</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="reference">
+                <display-name xml:lang="x-default">Reference</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="orderId">
+                <display-name xml:lang="x-default">Order id from metadata</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="attempt">
+                <display-name xml:lang="x-default">Attempt</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="status">
+                <display-name xml:lang="x-default">Status</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="processAfter">
+                <display-name xml:lang="x-default">Process after</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="orderNo">
+                <display-name xml:lang="x-default">Order</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="refundId">
+                <display-name xml:lang="x-default">Refund (refund.succeeded)</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="refundAmount">
+                <display-name xml:lang="x-default">Refund amount, minor units (labels only)</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="type"/>
+                <attribute attribute-id="environment"/>
+                <attribute attribute-id="sessionId"/>
+                <attribute attribute-id="chargeId"/>
+                <attribute attribute-id="reference"/>
+                <attribute attribute-id="orderId"/>
+                <attribute attribute-id="attempt"/>
+                <attribute attribute-id="status"/>
+                <attribute attribute-id="processAfter"/>
+                <attribute attribute-id="orderNo"/>
+                <attribute attribute-id="refundId"/>
+                <attribute attribute-id="refundAmount"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    <custom-type type-id="PayComLock">
+        <display-name xml:lang="x-default">Pay.com lock</display-name>
+        <description xml:lang="x-default">A per-order lock: one request finalizes an order at a time.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>1</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="expiresAt">
+                <display-name xml:lang="x-default">Expires</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="expiresAt"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    <custom-type type-id="PayComOrder">
+        <display-name xml:lang="x-default">Pay.com order index</display-name>
+        <description xml:lang="x-default">Finds orders by session, return token or charge, and what the reconciler still watches.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>180</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="sessionId">
+                <display-name xml:lang="x-default">Session</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="tokenHash">
+                <display-name xml:lang="x-default">Return token hash</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="paymentId">
+                <display-name xml:lang="x-default">Payment</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="captureChargeId">
+                <display-name xml:lang="x-default">Capture charge</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="state">
+                <display-name xml:lang="x-default">Payment state</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="watchUntil">
+                <display-name xml:lang="x-default">Reconcile until</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="review">
+                <display-name xml:lang="x-default">Held for review</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="orderToken">
+                <display-name xml:lang="x-default">Order token</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="checkedAt">
+                <display-name xml:lang="x-default">Last checked by the reconciler</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="cartKey">
+                <display-name xml:lang="x-default">Shopper and cart</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="reviewClosed">
+                <display-name xml:lang="x-default">Closed before its review</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="refundFailed">
+                <display-name xml:lang="x-default">Refund failed</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="sessionId"/>
+                <attribute attribute-id="tokenHash"/>
+                <attribute attribute-id="paymentId"/>
+                <attribute attribute-id="captureChargeId"/>
+                <attribute attribute-id="state"/>
+                <attribute attribute-id="watchUntil"/>
+                <attribute attribute-id="review"/>
+                <attribute attribute-id="orderToken"/>
+                <attribute attribute-id="checkedAt"/>
+                <attribute attribute-id="refundFailed"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    <custom-type type-id="PayComHeadless">
+        <display-name xml:lang="x-default">Pay.com headless checkout</display-name>
+        <description xml:lang="x-default">SCAPI / PWA Kit: a basket's payment session and a shopper's card setup, keyed by basket or customer, readable only for the SLAS customer that made it. Kept server-side: shoppers can write basket attributes through SCAPI.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>2</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="customerId">
+                <display-name xml:lang="x-default">SLAS customer id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="data">
+                <display-name xml:lang="x-default">Data (JSON)</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="customerId"/>
+                <attribute attribute-id="data"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    <custom-type type-id="PayComRateLimit">
+        <display-name xml:lang="x-default">Pay.com rate limit</display-name>
+        <description xml:lang="x-default">New payment sessions per hashed visitor per 15 minutes.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>1</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="count">
+                <display-name xml:lang="x-default">Count</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="count"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    <custom-type type-id="PayComConnect">
+        <display-name xml:lang="x-default">Pay.com pending connect</display-name>
+        <description xml:lang="x-default">A started Connect with Pay.com, by the hash of its state: 15 minutes, single use.</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <retention-days>1</retention-days>
+        <key-definition attribute-id="ID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="verifier">
+                <display-name xml:lang="x-default">PKCE verifier</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="redirectUri">
+                <display-name xml:lang="x-default">Return address</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="environments">
+                <display-name xml:lang="x-default">Environments</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="stack">
+                <display-name xml:lang="x-default">Stack</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="user">
+                <display-name xml:lang="x-default">Business Manager user (hash)</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bmReturnUrl">
+                <display-name xml:lang="x-default">Business Manager return</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="expiresAt">
+                <display-name xml:lang="x-default">Expires</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="ID" system="true"/>
+                <attribute attribute-id="verifier"/>
+                <attribute attribute-id="redirectUri"/>
+                <attribute attribute-id="environments"/>
+                <attribute attribute-id="stack"/>
+                <attribute attribute-id="user"/>
+                <attribute attribute-id="bmReturnUrl"/>
+                <attribute attribute-id="expiresAt"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+</metadata>

@@ -1,0 +1,8 @@
+{
+    "caches": [
+        {
+            "id": "pay_com_apple_pay",
+            "expireAfterSeconds": 86400
+        }
+    ]
+}

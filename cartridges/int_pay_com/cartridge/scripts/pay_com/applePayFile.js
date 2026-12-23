@@ -1,0 +1,8 @@
+'use strict';
+
+/**
+ * The copy of Pay.com's Apple Pay domain association file shipped with the cartridge (the same as the
+ * WooCommerce plugin's assets/apple-pay copy). Served only when Pay.com's own host can't be reached.
+ */
+
+module.exports = '7b2276657273696f6e223a312c227073704964223a2241463934453131423138373636363742443546433639463534423643354542334341414132424542333732444646323133423644413234413742373638413230222c22637265617465644f6e223a313733363335303633313037357d';

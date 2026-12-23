@@ -1,0 +1,8 @@
+<iscomment>The payment isn't settled yet (or another request is settling it): look again in a moment.</iscomment>
+<isdecorate template="common/layout/checkout">
+    <meta http-equiv="refresh" content="3;url=${pdict.refreshUrl}" />
+    <div class="container pay-com-return" role="status">
+        <p>${Resource.msg('pay_com.return.wait', 'pay_com', null)}</p>
+        <a class="btn btn-outline-primary" href="${pdict.refreshUrl}">${Resource.msg('pay_com.return.again', 'pay_com', null)}</a>
+    </div>
+</isdecorate>

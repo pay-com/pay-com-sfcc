@@ -1,0 +1,12 @@
+<iscomment>SFRA's checkout button (cart page and mini-cart), with Pay.com express checkout under it.</iscomment>
+<div class="mb-sm-3">
+    <a href="${URLUtils.https('Checkout-Begin')}"
+        class="btn btn-primary btn-block checkout-btn ${pdict.valid && pdict.valid.error ? 'disabled' : ''}" role="button">
+        ${Resource.msg('button.checkout', 'cart', null)}
+    </a>
+</div>
+<isset name="pay_com_express_scope" value="${'cart'}" scope="request" />
+<isinclude template="pay_com/express/buttons" />
+<isif condition="${pdict.pay_com_message}">
+    <div class="alert alert-danger pay-com-message" role="alert"><isprint value="${pdict.pay_com_message}" /></div>
+</isif>

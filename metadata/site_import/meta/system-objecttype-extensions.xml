@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="pay_com_enabled">
+                <display-name xml:lang="x-default">Enabled</display-name>
+                <description xml:lang="x-default">Take payments with Pay.com. Also add the PAY_COM payment method in Merchant Tools &gt; Ordering &gt; Payment Methods.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_sandbox_mode">
+                <display-name xml:lang="x-default">Sandbox mode</display-name>
+                <description xml:lang="x-default">Test payments in your Pay.com sandbox (api.sandbox.pay.com). Live mode needs a live key.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_capture">
+                <display-name xml:lang="x-default">Capture</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Automatically when the shopper pays</display>
+                        <value>automatic</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Authorize only; capture later</display>
+                        <value>manual</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_capture_on_shipment">
+                <display-name xml:lang="x-default">Capture when the order ships</display-name>
+                <description xml:lang="x-default">The capture job captures authorized orders once their shipping status is Shipped.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_payment_form">
+                <display-name xml:lang="x-default">Payment form</display-name>
+                <description xml:lang="x-default">If card fields can't be used, the Pay.com drop-in shows instead. With card fields, methods that ask for extra details (a bank, a code) show those fields at checkout, and a method whose details the checkout can't ask for isn't listed. New cards are not saved.</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Card fields styled like your checkout, with your payment methods listed</display>
+                        <value>fields</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Pay.com drop-in</display>
+                        <value>dropin</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_methods_layout">
+                <display-name xml:lang="x-default">Payment methods at checkout</display-name>
+                <description xml:lang="x-default">With card fields. Each option is still the PAY_COM payment method; the checkout shows only the options the shopper's payment session offers.</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Each payment method is its own option</display>
+                        <value>separate</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">One option, with the payment methods listed inside it</display>
+                        <value>list</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_wallets_in_list">
+                <display-name xml:lang="x-default">List Apple Pay and Google Pay with the other payment methods</display-name>
+                <description xml:lang="x-default">With card fields. While a shopper has one picked, its button takes the place of Place order and pays with the details they entered at checkout.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_reference_prefix">
+                <display-name xml:lang="x-default">Order reference prefix</display-name>
+                <description xml:lang="x-default">Put before the order number in Pay.com, for a Pay.com account shared by several shops.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_saved_cards">
+                <display-name xml:lang="x-default">Saved cards</display-name>
+                <description xml:lang="x-default">Registered shoppers can save cards with Pay.com and pay with them.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_express_product">
+                <display-name xml:lang="x-default">Express checkout on product pages</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_express_cart">
+                <display-name xml:lang="x-default">Express checkout on the cart</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_express_minicart">
+                <display-name xml:lang="x-default">Express checkout in the mini-cart</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_express_checkout">
+                <display-name xml:lang="x-default">Express checkout at the top of the checkout page</display-name>
+                <description xml:lang="x-default">Apple Pay and Google Pay above the shopper's details. The wallet collects the email, phone and addresses, and the order is placed from them.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_late_payment">
+                <display-name xml:lang="x-default">Late payments</display-name>
+                <description xml:lang="x-default">A payment that completes after its order failed is used to reopen the order when the stock is still there; otherwise this decides.</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Refund a payment the order can no longer take</display>
+                        <value>void</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Keep it and hold the order for review</display>
+                        <value>review</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_session_limit">
+                <display-name xml:lang="x-default">Payment sessions per visitor per 15 minutes</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>20</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_unpaid_timeout_minutes">
+                <display-name xml:lang="x-default">Fail unpaid orders after (minutes)</display-name>
+                <description xml:lang="x-default">The reconciler blocks the session of an order unpaid this long, then fails the order. An order with a payment in flight is kept.</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>60</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_headless_return_url">
+                <display-name xml:lang="x-default">Headless: return page URL</display-name>
+                <description xml:lang="x-default">PWA Kit / SCAPI storefronts: the storefront page shoppers return to after paying (https). It gets ?t=&lt;token&gt; and hands it to the pay-com Custom API.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_headless_card_return_url">
+                <display-name xml:lang="x-default">Headless: card saved page URL</display-name>
+                <description xml:lang="x-default">PWA Kit / SCAPI storefronts: the account page shoppers return to after adding a card (https). It gets ?t=&lt;token&gt;.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_account_methods">
+                <display-name xml:lang="x-default">Your Pay.com payment methods</display-name>
+                <description xml:lang="x-default">The payment methods of your Pay.com account, per stack and environment, as last read. Managed by the cartridge: see Pay.com &gt; Settings and Connect.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_live_api_key">
+                <display-name xml:lang="x-default">Production live API key</display-name>
+                <description xml:lang="x-default">Enter it in Merchant Tools &gt; Pay.com &gt; Settings and Connect, which checks it with Pay.com first.</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_live_webhook_secret">
+                <display-name xml:lang="x-default">Production live webhook secret</display-name>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_live_webhook_secret_previous">
+                <display-name xml:lang="x-default">Production live previous webhook secret</display-name>
+                <description xml:lang="x-default">Keeps verifying for 24 hours after it is replaced.</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_live_state">
+                <display-name xml:lang="x-default">Production live connection</display-name>
+                <description xml:lang="x-default">Where the key and webhook endpoint were set up, and the connection. Managed by the cartridge.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_sandbox_api_key">
+                <display-name xml:lang="x-default">Production sandbox API key</display-name>
+                <description xml:lang="x-default">Enter it in Merchant Tools &gt; Pay.com &gt; Settings and Connect, which checks it with Pay.com first.</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_sandbox_webhook_secret">
+                <display-name xml:lang="x-default">Production sandbox webhook secret</display-name>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_sandbox_webhook_secret_previous">
+                <display-name xml:lang="x-default">Production sandbox previous webhook secret</display-name>
+                <description xml:lang="x-default">Keeps verifying for 24 hours after it is replaced.</description>
+                <type>password</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_prod_sandbox_state">
+                <display-name xml:lang="x-default">Production sandbox connection</display-name>
+                <description xml:lang="x-default">Where the key and webhook endpoint were set up, and the connection. Managed by the cartridge.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="pay_com_enabled"/>
+                <attribute attribute-id="pay_com_sandbox_mode"/>
+                <attribute attribute-id="pay_com_capture"/>
+                <attribute attribute-id="pay_com_capture_on_shipment"/>
+                <attribute attribute-id="pay_com_payment_form"/>
+                <attribute attribute-id="pay_com_methods_layout"/>
+                <attribute attribute-id="pay_com_wallets_in_list"/>
+                <attribute attribute-id="pay_com_reference_prefix"/>
+                <attribute attribute-id="pay_com_saved_cards"/>
+                <attribute attribute-id="pay_com_express_product"/>
+                <attribute attribute-id="pay_com_express_cart"/>
+                <attribute attribute-id="pay_com_express_minicart"/>
+                <attribute attribute-id="pay_com_express_checkout"/>
+                <attribute attribute-id="pay_com_late_payment"/>
+                <attribute attribute-id="pay_com_session_limit"/>
+                <attribute attribute-id="pay_com_unpaid_timeout_minutes"/>
+                <attribute attribute-id="pay_com_headless_return_url"/>
+                <attribute attribute-id="pay_com_headless_card_return_url"/>
+                <attribute attribute-id="pay_com_account_methods"/>
+                <attribute attribute-id="pay_com_prod_live_api_key"/>
+                <attribute attribute-id="pay_com_prod_live_webhook_secret"/>
+                <attribute attribute-id="pay_com_prod_live_webhook_secret_previous"/>
+                <attribute attribute-id="pay_com_prod_live_state"/>
+                <attribute attribute-id="pay_com_prod_sandbox_api_key"/>
+                <attribute attribute-id="pay_com_prod_sandbox_webhook_secret"/>
+                <attribute attribute-id="pay_com_prod_sandbox_webhook_secret_previous"/>
+                <attribute attribute-id="pay_com_prod_sandbox_state"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+    <type-extension type-id="Order">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="pay_com_session_id">
+                <display-name xml:lang="x-default">Pay.com session</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_reference">
+                <display-name xml:lang="x-default">Pay.com reference</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_payment_id">
+                <display-name xml:lang="x-default">Pay.com payment (charge or hold)</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_payment_state">
+                <display-name xml:lang="x-default">Pay.com payment state</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_capture_charge_id">
+                <display-name xml:lang="x-default">Pay.com capture charge</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_charge_id">
+                <display-name xml:lang="x-default">Pay.com server-to-server charge</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_voided_payment_ids">
+                <display-name xml:lang="x-default">Pay.com payments given back</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_customer_reference">
+                <display-name xml:lang="x-default">Pay.com customer reference</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_save_mode">
+                <display-name xml:lang="x-default">Pay.com save mode</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_return_token_hash">
+                <display-name xml:lang="x-default">Pay.com return token hash</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_return_seen">
+                <display-name xml:lang="x-default">Pay.com return seen</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_review_reason">
+                <display-name xml:lang="x-default">Pay.com review reason</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_refunds">
+                <display-name xml:lang="x-default">Pay.com refunds</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_amount_refunded">
+                <display-name xml:lang="x-default">Pay.com amount refunded (minor units)</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_cart_hash">
+                <display-name xml:lang="x-default">Pay.com cart hash</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_email_sent">
+                <display-name xml:lang="x-default">Pay.com confirmation sent</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_environment">
+                <display-name xml:lang="x-default">Pay.com stack/environment</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_session_created">
+                <display-name xml:lang="x-default">Pay.com session created or refreshed</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_in_progress_since">
+                <display-name xml:lang="x-default">Pay.com payment being processed since</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_review_payment_id">
+                <display-name xml:lang="x-default">Pay.com payment under review</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_failed_refunds">
+                <display-name xml:lang="x-default">Pay.com refunds that failed at the bank</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_fraud_flag">
+                <display-name xml:lang="x-default">Flagged by the fraud check</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="pay_com_session_id"/>
+                <attribute attribute-id="pay_com_reference"/>
+                <attribute attribute-id="pay_com_payment_id"/>
+                <attribute attribute-id="pay_com_payment_state"/>
+                <attribute attribute-id="pay_com_capture_charge_id"/>
+                <attribute attribute-id="pay_com_charge_id"/>
+                <attribute attribute-id="pay_com_voided_payment_ids"/>
+                <attribute attribute-id="pay_com_customer_reference"/>
+                <attribute attribute-id="pay_com_save_mode"/>
+                <attribute attribute-id="pay_com_return_token_hash"/>
+                <attribute attribute-id="pay_com_return_seen"/>
+                <attribute attribute-id="pay_com_review_reason"/>
+                <attribute attribute-id="pay_com_refunds"/>
+                <attribute attribute-id="pay_com_amount_refunded"/>
+                <attribute attribute-id="pay_com_cart_hash"/>
+                <attribute attribute-id="pay_com_email_sent"/>
+                <attribute attribute-id="pay_com_environment"/>
+                <attribute attribute-id="pay_com_session_created"/>
+                <attribute attribute-id="pay_com_in_progress_since"/>
+                <attribute attribute-id="pay_com_review_payment_id"/>
+                <attribute attribute-id="pay_com_failed_refunds"/>
+                <attribute attribute-id="pay_com_fraud_flag"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+    <type-extension type-id="Profile">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="pay_com_customer_reference">
+                <display-name xml:lang="x-default">Pay.com customer reference</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="pay_com_customer_reference"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+    <type-extension type-id="OrderPaymentInstrument">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="pay_com_card_brand">
+                <display-name xml:lang="x-default">Pay.com card brand</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_card_last4">
+                <display-name xml:lang="x-default">Pay.com card last four</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_wallet">
+                <display-name xml:lang="x-default">Pay.com wallet</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_method">
+                <display-name xml:lang="x-default">Pay.com payment option</display-name>
+                <description xml:lang="x-default">The option the shopper picked at checkout: card, applepay, paypal, other, …</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="pay_com_card_brand"/>
+                <attribute attribute-id="pay_com_card_last4"/>
+                <attribute attribute-id="pay_com_wallet"/>
+                <attribute attribute-id="pay_com_method"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+    <type-extension type-id="CustomerPaymentInstrument">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="pay_com_payment_method_id">
+                <display-name xml:lang="x-default">Pay.com payment method</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_where">
+                <display-name xml:lang="x-default">Pay.com stack/environment</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_last4">
+                <display-name xml:lang="x-default">Pay.com card last four</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pay_com_wallet">
+                <display-name xml:lang="x-default">Pay.com wallet</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PayCom">
+                <display-name xml:lang="x-default">Pay.com</display-name>
+                <attribute attribute-id="pay_com_payment_method_id"/>
+                <attribute attribute-id="pay_com_where"/>
+                <attribute attribute-id="pay_com_last4"/>
+                <attribute attribute-id="pay_com_wallet"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

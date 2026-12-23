@@ -1,0 +1,55 @@
+/* Pay.com on SFRA: the payment form above Place order, payment options, express buttons, saved cards. */
+.pay-com-pay { margin-bottom: 1rem; }
+.pay-com-pay[hidden], .pay-com-card[hidden], .pay-com-saved[hidden], #pay-com-others[hidden], .pay-com-wallets [hidden] { display: none; }
+.pay-com-saved .form-check { margin-bottom: 0.5rem; }
+/*
+ * Card fields: each box is SFRA's .form-control until the fields mount, then takes the border, corners,
+ * background and height of the checkout's own input; the Pay.com frame inside draws only the text, with
+ * the input's padding.
+ */
+.form-control.pay-com-input { box-sizing: border-box; overflow: hidden; padding: 0; }
+.pay-com-input iframe { display: block; width: 100%; border: 0; }
+.form-control.pay-com-input.pay-com-field--focused { border-color: var(--pay-com-field-focus-color, #80bdff); box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); outline: 0; }
+.pay-com-input.pay-com-field--invalid { border-color: #c00 !important; }
+.pay-com-field-error { color: #c00; font-size: 80%; margin-top: 0.25rem; }
+.pay-com-field-error:empty { display: none; }
+/* The input the boxes copy their look from: in the layout, never seen. */
+.pay-com-style-sample { position: absolute; visibility: hidden; pointer-events: none; width: 10rem; left: -9999px; }
+.pay-com-wallets { margin-top: 0.75rem; }
+.pay-com-wallets:empty { display: none; }
+.pay-com-express { margin-top: 0.75rem; }
+.pay-com-express:empty { display: none; }
+.pay-com-express-error { color: #c00; font-size: 0.875rem; margin-top: 0.5rem; }
+.pay-com-return { padding: 2rem 0; text-align: center; }
+
+/*
+ * Each payment method as an option of its own: a tab shows once the cart's session offers its method
+ * (the script adds pay-com-available). The card's always shows.
+ */
+.payment-options .pay-com-option:not(.pay-com-available) { display: none; }
+/* Method logos: an SVG has no size of its own, so each is the height of a payment badge. */
+.pay-com-option__logo, .pay-com-methods__logo { display: inline-block; width: auto; height: 1.5rem; max-width: 5rem; margin-right: 0.375rem; vertical-align: middle; }
+
+/*
+ * A payment method's own inputs (a BLIK code, a bank): SFRA's form rows (form-group, form-control-label
+ * above a form-control), in the option's pane on the payment step and above Place order on the review step.
+ */
+.pay-com-method-fields-box:empty, .pay-com-option-fields:empty, .pay-com-method-fields[hidden] { display: none; }
+.pay-com-method-fields-box { margin-top: 1rem; }
+.pay-com-method-field__group { border: 0; margin: 0; min-width: 0; padding: 0; }
+.pay-com-method-field__group legend { font-size: inherit; margin-bottom: 0.5rem; }
+.pay-com-method-field__choice { display: block; cursor: pointer; font-weight: normal; }
+.pay-com-method-field__choice input { margin-right: 0.375rem; }
+.pay-com-method-field__description { margin-top: 0.25rem; }
+.pay-com-method-field__error { color: #c00; font-size: 80%; margin: 0.25rem 0 0; }
+.pay-com-method-field__error:empty { display: none; }
+.pay-com-method-field--invalid .pay-com-method-field__input, .pay-com-method-field--invalid .pay-com-method-field__select { border-color: #c00; }
+
+/* A wallet is picked: its own button pays, not Place order. */
+.pay-com-wallet-picked button.place-order { display: none !important; }
+
+/* Express checkout at the top of the checkout page. */
+.pay-com-checkout-express { margin-bottom: 1rem; }
+.pay-com-checkout-express[hidden] { display: none; }
+.pay-com-checkout-express .pay-com-express { margin-top: 0; }
+.pay-com-express-or { color: #6c757d; margin: 0.75rem 0 0; text-align: center; }

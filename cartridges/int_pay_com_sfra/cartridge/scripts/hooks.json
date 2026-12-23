@@ -1,0 +1,16 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.pay_com",
+            "script": "./hooks/payment/processor/pay_com"
+        },
+        {
+            "name": "app.payment.form.processor.pay_com",
+            "script": "./hooks/payment/processor/pay_com_form"
+        },
+        {
+            "name": "app.pay_com.order.confirmed",
+            "script": "./hooks/pay_com/confirmed"
+        }
+    ]
+}

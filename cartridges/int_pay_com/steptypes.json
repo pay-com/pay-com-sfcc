@@ -1,0 +1,89 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.PayCom.ProcessWebhooks",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Processes stored Pay.com webhook events once each: finalizes their orders, records refunds, retries with backoff.",
+                "module": "int_pay_com/cartridge/scripts/jobs/processWebhooks.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "600",
+                "parameters": {
+                    "parameter": [
+                        { "@name": "Limit", "@type": "long", "@required": "false", "default-value": "200", "description": "Events per run" }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Processed" },
+                        { "@code": "ERROR", "description": "Failed" }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.PayCom.Reconcile",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Finalizes Pay.com orders whose return and webhook were both missed; fails unpaid orders after blocking their session.",
+                "module": "int_pay_com/cartridge/scripts/jobs/reconcile.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        { "@name": "Limit", "@type": "long", "@required": "false", "default-value": "1000", "description": "Orders per run: never checked first, then the ones checked longest ago" }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Reconciled" },
+                        { "@code": "ERROR", "description": "Failed" }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.PayCom.RefreshPaymentMethods",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Reads the payment methods of the Pay.com account for each environment that has a key; the checkout's payment options come from them. A failed read keeps the last list.",
+                "module": "int_pay_com/cartridge/scripts/jobs/refreshPaymentMethods.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "300",
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Read" },
+                        { "@code": "ERROR", "description": "Failed" }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.PayCom.CaptureShipped",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Captures authorized Pay.com orders whose shipping status is Shipped; a failed capture holds the order for review, one Pay.com didn't answer is tried again.",
+                "module": "int_pay_com/cartridge/scripts/jobs/captureShipped.js",
+                "function": "execute",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        { "@name": "Limit", "@type": "long", "@required": "false", "default-value": "200", "description": "Captures per run, oldest order first" }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        { "@code": "OK", "description": "Captured" },
+                        { "@code": "ERROR", "description": "Failed" }
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+<iscomment>My Account: save a card with Pay.com. Card data only goes to Pay.com's frames.</iscomment>
+<isdecorate template="common/layout/page">
+    <div class="container pay-com-add-card">
+        <h1 class="page-title">${Resource.msg('pay_com.account.add', 'pay_com', null)}</h1>
+        <isif condition="${pdict.error}">
+            <div class="alert alert-danger" role="alert"><isprint value="${pdict.error}" /></div>
+        <iselse/>
+            <div id="pay-com-add-card-config" hidden data-config="${pdict.configJson}"></div>
+            <div class="pay-com-error alert alert-danger" role="alert" hidden></div>
+            <div id="pay-com-setup"></div>
+            <button type="button" class="btn btn-primary pay-com-save-card">${Resource.msg('pay_com.account.add', 'pay_com', null)}</button>
+            <isscript>
+                var assets = require('*/cartridge/scripts/assets.js');
+                assets.addJs('/js/pay_com/addCard.js');
+                assets.addCss('/css/pay_com.css');
+            </isscript>
+        </isif>
+    </div>
+</isdecorate>

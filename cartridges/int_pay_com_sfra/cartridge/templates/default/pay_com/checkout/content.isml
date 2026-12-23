@@ -1,0 +1,48 @@
+<iscomment>
+    Pay.com on the payment step: the option is chosen here (with a method's own inputs). The payment form (card fields and the method
+    list, or the drop-in) mounts on the review step, above Place order, so the order exists before any money
+    moves. Card data only ever goes to Pay.com's frames.
+
+    Each option's pane posts the PAY_COM method and the option (pay_com_method): SFRA posts the active pane's
+    fields only (the pane's id is also its class). The PAY_COM instrument keeps the option, and the review
+    step's form pays with it.
+
+    A method's own inputs (a BLIK code, a bank) go in its pane's box, which the script fills from Pay.com's
+    SDK when the method needs any (and moves above Place order on the review step). The box is outside the
+    fieldset SFRA serializes (".payment-form-fields :input"), and the inputs have no name and no form: their
+    values go to Pay.com's SDK only, never to the storefront.
+</iscomment>
+<isset name="pay_com_only" value="${pdict.order.billing.payment.applicablePaymentMethods.length === 1}" scope="page" />
+<isset name="pay_com_options" value="${pdict.pay_com && pdict.pay_com.options ? pdict.pay_com.options : []}" scope="page" />
+<isif condition="${pay_com_options.length > 0}">
+    <isloop items="${pay_com_options}" var="pay_com_option" status="pay_com_loop">
+        <div class="${'tab-pane pay-com-content pay-com-content-' + pay_com_option.type + (pay_com_only && pay_com_loop.first ? ' active' : '')}" id="${'pay-com-content-' + pay_com_option.type}" role="tabpanel" data-pay-com-option="${pay_com_option.type}">
+            <fieldset class="payment-form-fields">
+                <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="PAY_COM" />
+                <input type="hidden" name="pay_com_method" value="${pay_com_option.type}" />
+            </fieldset>
+            <p class="pay-com-note"><isprint value="${pay_com_option.note}" /></p>
+            <isif condition="${pay_com_option.inputs}">
+                <div id="${'pay-com-method-fields-' + pay_com_option.type}" class="pay-com-method-fields-box" data-pay-com-method-fields-for="${pay_com_option.type}"></div>
+            </isif>
+        </div>
+    </isloop>
+<iselse/>
+    <div class="tab-pane pay-com-content${pay_com_only ? ' active' : ''}" id="pay-com-content" role="tabpanel">
+        <fieldset class="payment-form-fields">
+            <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="PAY_COM" />
+        </fieldset>
+        <p class="pay-com-note">${Resource.msg('pay_com.checkout.note', 'pay_com', null)}</p>
+    </div>
+</isif>
+<isif condition="${pdict.pay_com_message}">
+    <div class="alert alert-danger pay-com-message" role="alert"><isprint value="${pdict.pay_com_message}" /></div>
+</isif>
+<isif condition="${pdict.pay_com}">
+    <div id="pay-com-config" hidden data-config="${pdict.pay_com.configJson}"></div>
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/pay_com/checkout.js');
+        assets.addCss('/css/pay_com.css');
+    </isscript>
+</isif>

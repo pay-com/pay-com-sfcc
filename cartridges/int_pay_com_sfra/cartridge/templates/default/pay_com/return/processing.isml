@@ -1,0 +1,8 @@
+<iscomment>The bank is still processing the payment, maybe for days: the order is kept, and there is nothing more to pay.</iscomment>
+<isdecorate template="common/layout/checkout">
+    <div class="container pay-com-return" role="status">
+        <p>${pdict.message}</p>
+        <p>${Resource.msgf('pay_com.return.order', 'pay_com', null, pdict.orderID)}</p>
+        <a class="btn btn-primary" href="${pdict.homeUrl}">${Resource.msg('pay_com.return.shop', 'pay_com', null)}</a>
+    </div>
+</isdecorate>

@@ -1,0 +1,87 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isdecorate template="application/MenuFrame">
+    <isinclude template="pay_com/style" />
+    <h1 class="pay-com-title">Pay.com</h1>
+    <isloop items="${pdict.notes}" var="note">
+        <p class="pay-com-message ${pdict.failed ? 'pay-com-error' : 'pay-com-success'}"><isprint value="${note}" /></p>
+    </isloop>
+    <p>
+        Active environment: <strong><isprint value="${pdict.environment}" /></strong> &middot;
+        Pay.com is <strong><isprint value="${pdict.enabled ? 'enabled' : 'disabled'}" /></strong>.
+        Everything else (capture, payment form, express checkout, saved cards, late payments) is in
+        Merchant Tools &gt; Site Preferences &gt; Custom Preferences &gt; Pay.com.
+    </p>
+    <p class="pay-com-muted">This instance and site: <isprint value="${pdict.thisSite}" />. Webhooks go to <isprint value="${pdict.webhookUrl}" />.</p>
+    <isif condition="${pdict.noKey}">
+        <p class="pay-com-message pay-com-error"><isprint value="${pdict.noKey}" /></p>
+    </isif>
+
+    <isif condition="${pdict.connectAvailable}">
+        <h2>Connect with Pay.com</h2>
+        <form method="post" action="${pdict.urls.connect}">
+            <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+            <label><input type="checkbox" name="env_live" checked="checked" /> Live</label>
+            <label><input type="checkbox" name="env_sandbox" checked="checked" /> Sandbox</label>
+            <button type="submit" class="button">Connect with Pay.com</button>
+        </form>
+        <p class="pay-com-muted">You sign in to Pay.com with two-factor authentication and pick a production workspace and a sandbox. Keys come to the shop server to server.</p>
+    <iselse/>
+        <p class="pay-com-muted">Enter an API key for each environment below. In the Pay.com dashboard, send events to the webhook URL above.</p>
+    </isif>
+
+    <isloop items="${pdict.environments}" var="env">
+        <h2><isprint value="${env.name === 'live' ? 'Live' : 'Sandbox'}" /><isif condition="${env.active}"> (active)</isif></h2>
+        <table class="pay-com-table">
+            <tr><th>API key</th><td><isif condition="${env.keyHint}">&bull;&bull;&bull;&bull;<isprint value="${env.keyHint}" /> (<isprint value="${env.source || 'unknown'}" />)<iselseif condition="${env.noKey}">none: <isprint value="${env.noKey}" /><iselse/>none</isif></td></tr>
+            <isif condition="${env.merchant}"><tr><th>Merchant</th><td><isprint value="${env.merchant}" /></td></tr></isif>
+            <isif condition="${env.keyHint && !env.keyHere}"><tr><th>Set up on</th><td><isprint value="${env.keySite || 'another instance'}" />: a copy only removes it here, never at Pay.com.</td></tr></isif>
+            <tr><th>Webhook endpoint</th><td><isprint value="${env.endpoint || 'none'}" /><isif condition="${env.endpoint && !env.endpointHere}"> (another instance's)</isif></td></tr>
+            <tr><th>Webhook secret</th><td><isif condition="${env.secretHint}">&bull;&bull;&bull;&bull;<isprint value="${env.secretHint}" /><iselse/>none</isif><isif condition="${env.previousUntil}">; the replaced one verifies until <isprint value="${env.previousUntil}" /></isif></td></tr>
+            <tr>
+                <th>Your payment methods</th>
+                <td>
+                    <isif condition="${env.methods.read}">
+                        <isif condition="${env.methods.names.length}"><isprint value="${env.methods.names.join(', ')}" /><iselse/>none</isif>
+                        <span class="pay-com-muted">(read <isprint value="${env.methods.readAt}" />)</span>
+                    <iselse/>
+                        not read yet
+                    </isif>
+                    <isif condition="${env.methods.error}"><br /><span class="pay-com-error">Last read failed: <isprint value="${env.methods.error}" /> The list above is kept.</span></isif>
+                    <isif condition="${env.keyHint}">
+                        <form method="post" action="${pdict.urls.refreshMethods}" class="pay-com-inline">
+                            <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+                            <input type="hidden" name="environment" value="${env.name}" />
+                            <button type="submit" class="button">Refresh</button>
+                        </form>
+                    </isif>
+                    <br /><span class="pay-com-muted">The checkout offers the card, Apple Pay, Google Pay and these methods, each as an option of its own (preference "Payment methods at checkout"); each shopper sees only what their payment session offers. Read when a key is saved and once a day.</span>
+                </td>
+            </tr>
+        </table>
+        <form method="post" action="${pdict.urls.saveKey}" autocomplete="off">
+            <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+            <input type="hidden" name="environment" value="${env.name}" />
+            <label>API key <input type="password" name="apiKey" autocomplete="new-password" /></label>
+            <label>Webhook secret <input type="password" name="webhookSecret" autocomplete="new-password" /></label>
+            <button type="submit" class="button">Save</button>
+        </form>
+        <isif condition="${env.keyHint}">
+            <form method="post" action="${pdict.urls.disconnect}">
+                <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+                <input type="hidden" name="environment" value="${env.name}" />
+                <button type="submit" class="button">Disconnect <isprint value="${env.name}" /></button>
+            </form>
+        </isif>
+    </isloop>
+
+    <h2>Apple Pay</h2>
+    <p>
+        Apple fetches <isprint value="${pdict.appleFileUrl}" />. Map that path to the PayDotCom-AppleDomain
+        controller in Merchant Tools &gt; SEO &gt; Static Mapping, then register the domain for the active environment.
+    </p>
+    <form method="post" action="${pdict.urls.registerApplePay}">
+        <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+        <label>Domain <input type="text" name="domain" value="${pdict.storefrontHost}" /></label>
+        <button type="submit" class="button">Register for Apple Pay</button>
+    </form>
+</isdecorate>

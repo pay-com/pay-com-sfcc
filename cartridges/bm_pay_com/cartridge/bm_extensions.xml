@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!--
+    Pay.com in Business Manager (Merchant Tools > Pay.com). Assign the PAY_COM_SETTINGS and PAY_COM_ORDERS
+    permissions to the roles that may connect the shop or act on payments (Administration > Roles).
+-->
+<extensions xmlns="http://www.demandware.com/xml/bmmodules/2007-12-11"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://www.demandware.com/xml/bmmodules/2007-12-11 bmext.xsd">
+
+    <menuitem id="pay_com" position="9000" site="true">
+        <name xml:lang="x-default">Pay.com</name>
+        <short_description xml:lang="x-default">Connect the shop with Pay.com and manage Pay.com payments.</short_description>
+        <description xml:lang="x-default">Connect the shop with Pay.com and manage Pay.com payments.</description>
+        <icon>icons/pay_com.png</icon>
+    </menuitem>
+
+    <menuaction id="pay_com_settings" menupath="pay_com" position="100" site="true">
+        <name xml:lang="x-default">Settings and Connect</name>
+        <short_description xml:lang="x-default">API keys, webhook endpoint, your payment methods and Apple Pay domain.</short_description>
+        <description xml:lang="x-default">API keys, webhook endpoint, your payment methods and Apple Pay domain.</description>
+        <exec pipeline="PayDotComSettings" node="Start" />
+        <sub-pipelines>
+            <pipeline name="PayDotComSettings-Start" />
+            <pipeline name="PayDotComSettings-Connect" />
+            <pipeline name="PayDotComSettings-ConnectReturn" />
+            <pipeline name="PayDotComSettings-Disconnect" />
+            <pipeline name="PayDotComSettings-SaveKey" />
+            <pipeline name="PayDotComSettings-RegisterApplePay" />
+            <pipeline name="PayDotComSettings-RefreshPaymentMethods" />
+        </sub-pipelines>
+        <parameters />
+        <permissions>
+            <permission>PAY_COM_SETTINGS</permission>
+        </permissions>
+        <icon>icons/pay_com.png</icon>
+    </menuaction>
+
+    <menuaction id="pay_com_orders" menupath="pay_com" position="200" site="true">
+        <name xml:lang="x-default">Orders</name>
+        <short_description xml:lang="x-default">Capture, void and refund Pay.com payments; accept or deny held orders.</short_description>
+        <description xml:lang="x-default">Capture, void and refund Pay.com payments; accept or deny held orders.</description>
+        <exec pipeline="PayDotComOrders" node="Start" />
+        <sub-pipelines>
+            <pipeline name="PayDotComOrders-Start" />
+            <pipeline name="PayDotComOrders-Order" />
+            <pipeline name="PayDotComOrders-Action" />
+        </sub-pipelines>
+        <parameters />
+        <permissions>
+            <permission>PAY_COM_ORDERS</permission>
+        </permissions>
+        <icon>icons/pay_com.png</icon>
+    </menuaction>
+</extensions>

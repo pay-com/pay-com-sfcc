@@ -1,0 +1,11 @@
+<iscomment>
+    Apple Pay and Google Pay. This HTML can be cached (product, cart): it carries no token. The script fetches
+    the session and the CSRF token from PayDotCom-ExpressConfig. Inside the mini-cart it runs as "minicart".
+</iscomment>
+<div class="pay-com-express" data-pay-com-express data-config="${require('*/cartridge/scripts/pay_com/pageConfig').express(pay_com_express_scope)}"></div>
+<div class="pay-com-express-error" role="alert" hidden></div>
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/pay_com/express.js');
+    assets.addCss('/css/pay_com.css');
+</isscript>

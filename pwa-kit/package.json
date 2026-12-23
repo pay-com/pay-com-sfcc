@@ -1,0 +1,22 @@
+{
+  "name": "@pay-com/sfcc-pwa-kit",
+  "version": "1.0.0",
+  "description": "Pay.com for PWA Kit (Salesforce Composable Storefront): a React hook and components for the checkout.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "logos"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}

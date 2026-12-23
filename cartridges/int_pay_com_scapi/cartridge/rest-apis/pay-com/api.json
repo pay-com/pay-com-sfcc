@@ -1,0 +1,14 @@
+{
+  "endpoints": [
+    { "endpoint": "createBasketSession", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "quoteExpress", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "applyExpressPayer", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "attachOrderSession", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "finalizeReturn", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "listSavedCards", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "syncSavedCards", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "deleteSavedCard", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "startCardSetup", "schema": "schema.yaml", "implementation": "script" },
+    { "endpoint": "finishCardSetup", "schema": "schema.yaml", "implementation": "script" }
+  ]
+}

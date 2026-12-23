@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The PAY_COM processor: SFRA calls the app.payment.processor.pay_com hooks (int_pay_com_sfra). -->
+<payment-processors xmlns="http://www.demandware.com/xml/impex/paymentprocessor/2007-03-31">
+    <payment-processor processor-id="PAY_COM">
+        <description>Pay.com</description>
+    </payment-processor>
+</payment-processors>

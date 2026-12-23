@@ -1,0 +1,53 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isdecorate template="application/MenuFrame">
+    <isinclude template="pay_com/style" />
+    <p><a href="${pdict.startUrl}">&larr; Pay.com orders</a></p>
+    <isif condition="${pdict.message}">
+        <p class="pay-com-message pay-com-${pdict.message.type}"><isprint value="${pdict.message.text}" /></p>
+    </isif>
+    <isif condition="${!pdict.order}">
+        <p>Order <isprint value="${pdict.orderNo}" /> is not a Pay.com order.</p>
+    <iselse/>
+        <isset name="o" value="${pdict.order}" scope="page" />
+        <h1 class="pay-com-title">Order <isprint value="${o.orderNo}" /></h1>
+        <table class="pay-com-table">
+            <tr><th>Order status</th><td><isprint value="${o.status}" /></td></tr>
+            <tr><th>Pay.com payment</th><td><isprint value="${o.paymentState}" /></td></tr>
+            <tr><th>Amount</th><td><isprint value="${o.amount}" /></td></tr>
+            <tr><th>Payment</th><td><isprint value="${o.paymentId}" /></td></tr>
+            <isif condition="${o.option}"><tr><th>Picked at checkout</th><td><isprint value="${o.option}" /></td></tr></isif>
+            <isif condition="${o.captureChargeId}"><tr><th>Captured as</th><td><isprint value="${o.captureChargeId}" /></td></tr></isif>
+            <tr><th>Refunded</th><td><isprint value="${o.refunded}" /></td></tr>
+            <tr><th>Session</th><td><isprint value="${o.sessionId}" /></td></tr>
+            <tr><th>Environment</th><td><isprint value="${o.environment}" /></td></tr>
+            <isif condition="${o.inProgressSince}"><tr><th>Being processed since</th><td><isprint value="${o.inProgressSince}" /></td></tr></isif>
+            <isif condition="${o.reviewReason}"><tr><th>Held because</th><td><isprint value="${o.reviewReason}" /></td></tr></isif>
+            <isif condition="${o.reviewPaymentId}"><tr><th>Payment to review</th><td><isprint value="${o.reviewPaymentId}" /></td></tr></isif>
+            <isif condition="${o.refundFailed}"><tr><th>Failed refunds</th><td><isprint value="${o.failedRefundIds}" /></td></tr></isif>
+        </table>
+
+        <isif condition="${o.refunds.length > 0}">
+            <h2>Refunds</h2>
+            <table class="pay-com-table">
+                <tr><th>Amount</th><th>Status</th><th>From</th><th>Refund</th><th>When</th></tr>
+                <isloop items="${o.refunds}" var="r">
+                    <tr><td><isprint value="${r.amount}" /></td><td><isprint value="${r.status}" /></td><td><isprint value="${r.source === 'pay_com' ? 'Pay.com dashboard' : 'Business Manager'}" /></td><td><isprint value="${r.id}" /></td><td><isprint value="${r.at}" /></td></tr>
+                </isloop>
+            </table>
+        </isif>
+
+        <h2>Actions</h2>
+        <isloop items="${o.actions}" var="action">
+            <form method="post" action="${pdict.actionUrl}" class="pay-com-action">
+                <input type="hidden" name="${pdict.csrf.name}" value="${pdict.csrf.token}" />
+                <input type="hidden" name="orderNo" value="${o.orderNo}" />
+                <input type="hidden" name="action" value="${action.name}" />
+                <isif condition="${action.amount}">
+                    <label>Amount (<isprint value="${o.currency}" />, empty for all)</label>
+                    <input type="text" name="amount" inputmode="decimal" />
+                </isif>
+                <button type="submit" class="button"><isprint value="${action.label}" /></button>
+            </form>
+        </isloop>
+    </isif>
+</isdecorate>

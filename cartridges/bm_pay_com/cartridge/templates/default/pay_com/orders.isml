@@ -1,0 +1,62 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isdecorate template="application/MenuFrame">
+    <isinclude template="pay_com/style" />
+    <h1 class="pay-com-title">Pay.com orders</h1>
+    <form method="get" action="${pdict.startUrl}" class="pay-com-search">
+        <label for="pay-com-order-no">Order number</label>
+        <input type="text" id="pay-com-order-no" name="orderNo" />
+        <button type="submit" class="button">Open</button>
+    </form>
+
+    <h2>Held for review</h2>
+    <isif condition="${pdict.review.length === 0}">
+        <p>No orders are held for review.</p>
+    <iselse/>
+        <table class="pay-com-table">
+            <tr><th>Order</th><th>Status</th><th>Amount</th><th>Why</th></tr>
+            <isloop items="${pdict.review}" var="row">
+                <tr>
+                    <td><a href="${pdict.orderUrl + '?orderNo=' + encodeURIComponent(row.orderNo)}"><isprint value="${row.orderNo}" /></a></td>
+                    <td><isprint value="${row.status}" /></td>
+                    <td><isprint value="${row.amount}" /></td>
+                    <td><isprint value="${row.reviewReason}" /></td>
+                </tr>
+            </isloop>
+        </table>
+    </isif>
+
+    <h2>Refund failed at the bank</h2>
+    <isif condition="${pdict.failedRefunds.length === 0}">
+        <p>No refunds failed.</p>
+    <iselse/>
+        <p>The shopper did not get this money. Refund it again on the order's page or another way, then mark it as handled there.</p>
+        <table class="pay-com-table">
+            <tr><th>Order</th><th>Status</th><th>Amount</th><th>Refund</th></tr>
+            <isloop items="${pdict.failedRefunds}" var="row">
+                <tr>
+                    <td><a href="${pdict.orderUrl + '?orderNo=' + encodeURIComponent(row.orderNo)}"><isprint value="${row.orderNo}" /></a></td>
+                    <td><isprint value="${row.status}" /></td>
+                    <td><isprint value="${row.amount}" /></td>
+                    <td><isprint value="${row.failedRefundIds}" /></td>
+                </tr>
+            </isloop>
+        </table>
+    </isif>
+
+    <h2>Authorized, not captured</h2>
+    <isif condition="${pdict.authorized.length === 0}">
+        <p>No authorized orders wait for capture.</p>
+    <iselse/>
+        <table class="pay-com-table">
+            <tr><th>Order</th><th>Status</th><th>Amount</th><th>Hold</th></tr>
+            <isloop items="${pdict.authorized}" var="row">
+                <tr>
+                    <td><a href="${pdict.orderUrl + '?orderNo=' + encodeURIComponent(row.orderNo)}"><isprint value="${row.orderNo}" /></a></td>
+                    <td><isprint value="${row.status}" /></td>
+                    <td><isprint value="${row.amount}" /></td>
+                    <td><isprint value="${row.paymentId}" /></td>
+                </tr>
+            </isloop>
+        </table>
+    </isif>
+</isdecorate>

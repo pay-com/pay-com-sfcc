@@ -1,0 +1,534 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Pay.com checkout
+  description: >-
+    Order-first Pay.com checkout for headless storefronts (PWA Kit). The order is created with Shopper
+    Orders createOrder (status CREATED); this API ties the basket's Pay.com session to it, and only
+    Pay.com's Finalizer places it. Every operation is scoped to the SLAS token's customer.
+servers:
+  - url: https://{shortCode}.api.commercecloud.salesforce.com/custom/pay-com/v1
+    variables:
+      shortCode:
+        default: shortCode
+components:
+  securitySchemes:
+    ShopperToken:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://{shortCode}.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/{organizationId}/oauth2/token
+          scopes:
+            c_pay_com_checkout: Pay with Pay.com and manage saved cards
+  parameters:
+    siteId:
+      name: siteId
+      in: query
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    locale:
+      name: locale
+      in: query
+      required: false
+      description: The language of the messages for the shopper, for example en-US
+      schema:
+        type: string
+        minLength: 1
+    basketId:
+      name: basketId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    orderNo:
+      name: orderNo
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    cardId:
+      name: cardId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+  responses:
+    Problem:
+      description: RFC 9457 problem details
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        detail:
+          type: string
+    Mount:
+      type: object
+      properties:
+        basketId:
+          type: string
+        sessionId:
+          type: string
+        clientSecret:
+          type: string
+        saveCard:
+          type: string
+          enum: ['off', 'optional', 'required']
+        amount:
+          type: string
+        currency:
+          type: string
+        sdkUrl:
+          type: string
+        options:
+          $ref: '#/components/schemas/PaymentOptions'
+    PaymentOptions:
+      type: object
+      description: >-
+        The payment form the storefront shows: card fields (with the drop-in where the SDK has none) or
+        the drop-in; each method an option of its own or one option with the list inside it; whether
+        Apple Pay and Google Pay are listed with the methods; the account's options in checkout order
+        (without the card's and "other"); whether express buttons show at the top of the checkout.
+      properties:
+        form:
+          type: string
+          enum: [fields, dropin]
+        layout:
+          type: string
+          enum: [separate, list]
+        walletsInList:
+          type: boolean
+        types:
+          type: array
+          items:
+            type: string
+        expressCheckout:
+          type: boolean
+    Attached:
+      type: object
+      properties:
+        paid:
+          type: boolean
+        orderNo:
+          type: string
+        sessionId:
+          type: string
+        returnUrl:
+          type: string
+        remount:
+          type: boolean
+        source:
+          type: string
+        clientSecret:
+          type: string
+        saveCard:
+          type: string
+        amount:
+          type: string
+        currency:
+          type: string
+        sdkUrl:
+          type: string
+        message:
+          type: string
+    Address:
+      type: object
+      properties:
+        name:
+          type: string
+        line1:
+          type: string
+        line2:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        postalCode:
+          type: string
+        country:
+          type: string
+    ShippingOption:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        amount:
+          type: string
+        detail:
+          type: string
+    LineItem:
+      type: object
+      properties:
+        label:
+          type: string
+        amount:
+          type: string
+        kind:
+          type: string
+    Quote:
+      type: object
+      properties:
+        total:
+          type: object
+          properties:
+            amount:
+              type: string
+            label:
+              type: string
+        lineItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineItem'
+        shippingOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShippingOption'
+        request:
+          type: object
+          properties:
+            shipping:
+              type: boolean
+            email:
+              type: boolean
+            phone:
+              type: boolean
+    Payer:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        billingAddress:
+          $ref: '#/components/schemas/Address'
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+        shippingOption:
+          $ref: '#/components/schemas/ShippingOption'
+    Card:
+      type: object
+      properties:
+        uuid:
+          type: string
+        brand:
+          type: string
+        last4:
+          type: string
+        expMonth:
+          type: integer
+        expYear:
+          type: integer
+        wallet:
+          type: string
+    Cards:
+      type: object
+      properties:
+        cards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Card'
+paths:
+  /baskets/{basketId}/payment-session:
+    post:
+      summary: The basket's Pay.com session (created, or reused at the basket's new total)
+      operationId: createBasketSession
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+        - $ref: '#/components/parameters/basketId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderNo:
+                  type: string
+                  description: The order of an express payment that was declined. It is failed first and gives the basket back.
+      responses:
+        '200':
+          description: What the payment form mounts with
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mount'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+  /baskets/{basketId}/express-quote:
+    post:
+      summary: Express checkout totals and shipping options at an address
+      operationId: quoteExpress
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+        - $ref: '#/components/parameters/basketId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                scope:
+                  type: string
+                  enum: [product, cart, minicart, checkout]
+                address:
+                  $ref: '#/components/schemas/Address'
+                shippingOptionId:
+                  type: string
+      responses:
+        '200':
+          description: The quote
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /baskets/{basketId}/express-payer:
+    post:
+      summary: Fill the basket from the approved wallet sheet, before Shopper Orders createOrder
+      operationId: applyExpressPayer
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+        - $ref: '#/components/parameters/basketId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payer]
+              properties:
+                payer:
+                  $ref: '#/components/schemas/Payer'
+      responses:
+        '200':
+          description: The basket's new total
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: string
+                  currency:
+                    type: string
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /orders/{orderNo}/payment-session:
+    post:
+      summary: Tie the basket's session to the order Shopper Orders created (or renew it for another try)
+      operationId: attachOrderSession
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+        - $ref: '#/components/parameters/orderNo'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                basketId:
+                  type: string
+                sessionId:
+                  type: string
+                savedCardId:
+                  type: string
+                express:
+                  type: boolean
+      responses:
+        '200':
+          description: Pay on sessionId, then go to returnUrl; or the order is paid already
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Attached'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+  /returns:
+    post:
+      summary: The storefront's return page hands over its token; the Finalizer decides
+      operationId: finalizeReturn
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+                round:
+                  type: integer
+      responses:
+        '200':
+          description: Where the shopper goes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  action:
+                    type: string
+                    enum: [confirm, wait, payment, cart]
+                  orderNo:
+                    type: string
+                    nullable: true
+                  message:
+                    type: string
+                  round:
+                    type: integer
+                  retryAfterMs:
+                    type: integer
+  /saved-cards:
+    get:
+      summary: The registered shopper's saved cards in this environment
+      operationId: listSavedCards
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+      responses:
+        '200':
+          description: Cards
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cards'
+        '403':
+          $ref: '#/components/responses/Problem'
+  /saved-cards/sync:
+    post:
+      summary: Match the wallet with Pay.com's list, then the cards
+      operationId: syncSavedCards
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+      responses:
+        '200':
+          description: Cards
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cards'
+        '403':
+          $ref: '#/components/responses/Problem'
+  /saved-cards/{cardId}:
+    delete:
+      summary: Delete a saved card at Pay.com and from the wallet
+      operationId: deleteSavedCard
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+        - $ref: '#/components/parameters/cardId'
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/Problem'
+  /saved-cards/setup:
+    post:
+      summary: A setup session to add a card without paying
+      operationId: startCardSetup
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+      responses:
+        '200':
+          description: What the card form mounts with
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setupId:
+                    type: string
+                  clientSecret:
+                    type: string
+                  returnUrl:
+                    type: string
+                  sdkUrl:
+                    type: string
+        '403':
+          $ref: '#/components/responses/Problem'
+  /saved-cards/setup-result:
+    post:
+      summary: Back from the setup session; the saved card is read from Pay.com
+      operationId: finishCardSetup
+      parameters:
+        - $ref: '#/components/parameters/siteId'
+        - $ref: '#/components/parameters/locale'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+      responses:
+        '200':
+          description: saved, pending, failed or unknown
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        '403':
+          $ref: '#/components/responses/Problem'
+security:
+  - ShopperToken: [c_pay_com_checkout]

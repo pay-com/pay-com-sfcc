@@ -1,0 +1,15 @@
+<iscomment>The Finalizer settled the order: on to SFRA's confirmation page (Order-Confirm takes a POST from SFRA 6 on).</iscomment>
+<isdecorate template="common/layout/checkout">
+    <div class="container pay-com-return">
+        <form id="pay-com-confirm" method="POST" action="${pdict.confirmUrl}">
+            <input type="hidden" name="orderID" value="${pdict.orderID}" />
+            <input type="hidden" name="orderToken" value="${pdict.orderToken}" />
+            <p>${Resource.msg('pay_com.return.done', 'pay_com', null)}</p>
+            <button type="submit" class="btn btn-primary">${Resource.msg('pay_com.return.continue', 'pay_com', null)}</button>
+        </form>
+    </div>
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/pay_com/return.js');
+    </isscript>
+</isdecorate>

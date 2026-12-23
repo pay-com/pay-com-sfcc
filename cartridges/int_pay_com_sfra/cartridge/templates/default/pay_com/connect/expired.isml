@@ -1,0 +1,5 @@
+<isdecorate template="common/layout/page">
+    <div class="container pay-com-return">
+        <p>This Pay.com connect link has expired or was already used. Start again from Business Manager (Pay.com &gt; Settings and Connect).</p>
+    </div>
+</isdecorate>

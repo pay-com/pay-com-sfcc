@@ -1,0 +1,3 @@
+<iscomment>SFRA's extension point next to Add to cart: Pay.com express checkout for this product.</iscomment>
+<isset name="pay_com_express_scope" value="${'product'}" scope="request" />
+<isinclude template="pay_com/express/buttons" />

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    One generic HTTP service for Pay.com's API, its JS host (Apple Pay's file) and its sign-in service. The
+    cartridge sets the URL from the active stack on every call, so a key only goes to its own API. There is
+    no credential: keys are password-type site preferences. The circuit breaker is off so a burst of
+    timeouts can't stop the return page or the jobs from reading payments.
+-->
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <service-profile service-profile-id="pay_com.http.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+    <service service-id="pay_com.http">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>pay_com</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>pay_com.http.profile</profile-id>
+    </service>
+</services>

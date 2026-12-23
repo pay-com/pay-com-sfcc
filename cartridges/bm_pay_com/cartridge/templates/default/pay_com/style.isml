@@ -1,0 +1,11 @@
+<style>
+    .pay-com-title { font-size: 1.4em; margin: 0.5em 0; }
+    .pay-com-table { border-collapse: collapse; margin-bottom: 1em; }
+    .pay-com-table th, .pay-com-table td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+    .pay-com-action, .pay-com-search { margin: 0.5em 0; }
+    .pay-com-message { padding: 6px 10px; }
+    .pay-com-error { background: #fde8e8; }
+    .pay-com-success { background: #e6f6e6; }
+    .pay-com-muted { color: #666; }
+    .pay-com-inline { display: inline-block; margin: 0.25em 0 0; }
+</style>

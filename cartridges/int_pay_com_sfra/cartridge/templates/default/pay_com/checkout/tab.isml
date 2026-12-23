@@ -1,0 +1,24 @@
+<iscomment>
+    The Pay.com tabs. With "Each payment method is its own option": a tab per option (the card's, Apple Pay,
+    Google Pay, each method of your Pay.com account, other payment methods), every one of them the PAY_COM
+    payment method; the script shows an option's tab once the cart's session offers it (pay-com-available),
+    the card's always. Otherwise one tab. The first is active when Pay.com is the only payment method.
+</iscomment>
+<isset name="pay_com_only" value="${pdict.order.billing.payment.applicablePaymentMethods.length === 1}" scope="page" />
+<isset name="pay_com_options" value="${pdict.pay_com && pdict.pay_com.options ? pdict.pay_com.options : []}" scope="page" />
+<isif condition="${pay_com_options.length > 0}">
+    <isloop items="${pay_com_options}" var="pay_com_option" status="pay_com_loop">
+        <li class="nav-item pay-com-option${pay_com_option.type === 'card' ? ' pay-com-available' : ''}" data-method-id="${paymentOption.ID}" data-pay-com-option="${pay_com_option.type}">
+            <a class="nav-link pay-com-tab${pay_com_only && pay_com_loop.first ? ' active' : ''}" data-toggle="tab" href="${'#pay-com-content-' + pay_com_option.type}" role="tab">
+                <isif condition="${pay_com_option.logo}"><img class="pay-com-option__logo" src="${pay_com_option.logo}" alt="" /></isif>
+                <isprint value="${pay_com_option.name}" />
+            </a>
+        </li>
+    </isloop>
+<iselse/>
+    <li class="nav-item" data-method-id="${paymentOption.ID}">
+        <a class="nav-link pay-com-tab${pay_com_only ? ' active' : ''}" data-toggle="tab" href="#pay-com-content" role="tab">
+            ${paymentOption.name}
+        </a>
+    </li>
+</isif>
